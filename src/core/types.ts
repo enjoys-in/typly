@@ -305,6 +305,10 @@ export interface FinishedExam {
   result: TestResult;
   mistakes: Mistake[];
   savedId: number | null;
+  /** What was typed, for the marked-up review. Absent on older runs. */
+  typed?: string;
+  /** The passage as it stood at the end (continuous runs grow it). */
+  passage?: string;
   /** Paper mode only: what the typist wrote, and what was wrong with it. */
   paper?: PaperResult;
 }

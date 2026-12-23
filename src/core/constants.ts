@@ -41,6 +41,10 @@ export enum ErrorCategory {
   ExtraWord = 'extra_word',
   Capitalization = 'capitalization',
   Punctuation = 'punctuation',
+  /** Two neighbouring letters swapped: `teh` for `the`. */
+  Transposition = 'transposition',
+  /** A space missing (`thecat`) or stray (`ca t`). */
+  Spacing = 'spacing',
 }
 
 /**
@@ -617,6 +621,8 @@ export const CATEGORY_LABEL: Record<ErrorCategory, string> = {
   [ErrorCategory.ExtraWord]: 'Extra word',
   [ErrorCategory.Capitalization]: 'Capitalization',
   [ErrorCategory.Punctuation]: 'Punctuation',
+  [ErrorCategory.Transposition]: 'Swapped letters',
+  [ErrorCategory.Spacing]: 'Spacing',
 };
 
 export const GRAMMAR_MODE_LABEL: Record<GrammarMode, string> = {

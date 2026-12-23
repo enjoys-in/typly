@@ -1,9 +1,11 @@
 import {
   AlertTriangle,
+  ArrowLeftRight,
   CaseUpper,
   Minus,
   Plus,
   Quote,
+  Space,
   Type,
   type LucideIcon,
 } from 'lucide-react';
@@ -20,6 +22,8 @@ const CATEGORY_ICON: Record<ErrorCategory, LucideIcon> = {
   [ErrorCategory.ExtraWord]: Plus,
   [ErrorCategory.Capitalization]: CaseUpper,
   [ErrorCategory.Punctuation]: Quote,
+  [ErrorCategory.Transposition]: ArrowLeftRight,
+  [ErrorCategory.Spacing]: Space,
 };
 
 export function MistakeList({ mistakes }: { mistakes: Mistake[] }) {

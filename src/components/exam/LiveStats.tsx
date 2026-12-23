@@ -76,13 +76,19 @@ export function LiveStats({
   targetKdph = 0,
 }: Props) {
   const t = useT();
-  const { correctChars } = useMemo(() => evaluate(passage, typed), [passage, typed]);
+  const { correctChars, incorrectChars, cursor } = useMemo(
+    () => evaluate(passage, typed),
+    [passage, typed],
+  );
   const minutes = Math.max(elapsedMs / 60_000, 1 / 60_000);
   const wpm = Math.round(grossWpm(correctChars, minutes, CHARS_PER_WORD) * 10) / 10;
   // Before the first keystroke there is no accuracy to report — 0% read as a fail.
-  const accuracy = typed.length ? Math.round((correctChars / typed.length) * 1000) / 10 : null;
-  const progress = passage.length ? (typed.length / passage.length) * 100 : 0;
-  const errors = typed.length - correctChars;
+  // Right characters out of all those judged — the same figure the result
+  // reports, so the number watched during the run is the one that is scored.
+  const judged = correctChars + incorrectChars;
+  const accuracy = typed.length && judged ? Math.round((correctChars / judged) * 1000) / 10 : null;
+  const progress = passage.length ? (cursor / passage.length) * 100 : 0;
+  const errors = incorrectChars;
   const started = typed.length > 0;
 
   const wpmOnPace = started && targetWpm > 0 ? wpm >= targetWpm : null;

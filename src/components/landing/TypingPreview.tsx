@@ -18,7 +18,7 @@ interface Props {
 /** Static, non-interactive sample of the exam view — shows what scoring looks like. */
 export function TypingPreview({ passage, typed }: Props) {
   const t = useT();
-  const states = useMemo(() => evaluate(passage, typed).states, [passage, typed]);
+  const { states, cursor } = useMemo(() => evaluate(passage, typed), [passage, typed]);
 
   return (
     <div className="rounded-panel border border-white/15 bg-black/20 p-4 backdrop-blur-sm">
@@ -31,11 +31,11 @@ export function TypingPreview({ passage, typed }: Props) {
       <p className="font-mono text-sm leading-relaxed break-words select-none">
         {passage.split('').map((ch, i) => (
           <Fragment key={i}>
-            {i === typed.length && <Caret />}
+            {i === cursor && <Caret />}
             <span className={STATE_CLASS[states[i] ?? 'untyped']}>{ch}</span>
           </Fragment>
         ))}
-        {typed.length >= passage.length && <Caret />}
+        {cursor >= passage.length && <Caret />}
       </p>
     </div>
   );

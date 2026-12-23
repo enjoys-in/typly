@@ -21,6 +21,8 @@ import { useIncomingStore } from '@/store/incomingStore';
 import { ResultSummary } from '@/components/result/ResultSummary';
 import { MistakeList } from '@/components/result/MistakeList';
 import { WpmChart } from '@/components/result/WpmChart';
+import { RhythmCard } from '@/components/result/RhythmCard';
+import { TypedReview } from '@/components/result/TypedReview';
 import { CoachPanel } from '@/components/result/CoachPanel';
 import { CertificateCard } from '@/components/result/CertificateCard';
 import { CutoffCard } from '@/components/result/CutoffCard';
@@ -441,6 +443,10 @@ export function Results() {
         <h2 className="font-semibold">{t('chart.title')}</h2>
         <WpmChart timeline={finished.payload.timeline} />
       </Card>
+      <RhythmCard
+        keystrokes={finished.payload.keystrokes}
+        elapsedMs={finished.payload.durationSec * 1000}
+      />
       {/* KdphCard above is this card's equivalent for a depression-scored post,
           where `minWpm` is zero and would read as "0 WPM required". */}
       {rules && rules.scoringMode !== ScoringMode.Kdph && (
@@ -470,6 +476,18 @@ export function Results() {
           {/* How the mistakes were made comes before the list of them: the
               pattern is the actionable half, the words are the evidence. */}
           <MistakeTaxonomy mistakes={finished.mistakes} />
+          {/* The run read back in full, each slip beside its correction. */}
+          {finished.typed && (finished.passage ?? config?.passage) && (
+            <TypedReview
+              passage={(finished.passage ?? config?.passage)!}
+              typed={finished.typed}
+              fontFamily={
+                isDevanagari(finished.payload.lang) && hindiFont !== HindiFont.System
+                  ? FONT_FAMILY[hindiFont]
+                  : undefined
+              }
+            />
+          )}
           <Card className="space-y-3">
             <h2 className="font-semibold">{t('result.mistakes')}</h2>
             <MistakeList mistakes={finished.mistakes} />

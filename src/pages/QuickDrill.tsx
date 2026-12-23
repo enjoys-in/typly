@@ -99,7 +99,8 @@ export function QuickDrill() {
       if (event.key.length !== 1 && event.key !== 'Backspace') return;
       if (startAt.current === 0) startAt.current = Date.now();
       const index = typed.length;
-      const expected = passage[index] ?? '';
+      // Where the typing has reached in the passage, after alignment.
+      const expected = passage[evaluate(passage, typed).cursor] ?? '';
       keystrokes.current.push({
         t: Date.now() - startAt.current,
         key: event.key,
@@ -108,7 +109,7 @@ export function QuickDrill() {
         index,
       });
     },
-    [typed.length, passage],
+    [typed, passage],
   );
 
   function again() {

@@ -487,7 +487,16 @@ export function ExamRun({ config, resume }: Props) {
           );
         }
 
-        setFinished({ payload, result, mistakes, savedId, ...(paper ? { paper } : {}) });
+        setFinished({
+          payload,
+          result,
+          mistakes,
+          savedId,
+          // The marked-up review reads the run back against what was on screen.
+          typed: finalTyped,
+          passage: passageRef.current,
+          ...(paper ? { paper } : {}),
+        });
         navigate('/app/result');
       } catch {
         /*
@@ -512,7 +521,7 @@ export function ExamRun({ config, resume }: Props) {
   // visible from another window. Stepped to whole percent, so a fast typist
   // doesn't push an IPC message per keystroke.
   const progressPct = passage.length
-    ? Math.floor((typed.length / passage.length) * 100)
+    ? Math.floor((Math.min(evaluate(passage, typed).cursor, passage.length) / passage.length) * 100)
     : 0;
   useEffect(() => {
     if (typing) platform.shell.setProgress(progressPct / 100);
@@ -604,7 +613,16 @@ export function ExamRun({ config, resume }: Props) {
       // much it replaced are judged and logged.
       const output = keymap && e.key.length === 1 ? keymap.resolve(e.key, typedRef.current) : null;
       const replaced = output?.replace ?? 0;
-      const expected = passageRef.current[index - replaced] ?? '';
+      // Judged against where the typing has *reached* in the passage, not at
+      // the same offset: after one dropped letter those two differ by one, and
+      // every key from there on would be logged as wrong — which poisoned the
+      // per-minute accuracy and the key heatmaps the same way it once painted
+      // the passage red. The evaluation is the one the passage view has just
+      // rendered, so this costs nothing.
+      const at = passageRef.current
+        ? evaluate(passageRef.current, typedRef.current).cursor
+        : index;
+      const expected = passageRef.current[at - replaced] ?? '';
       const logged = output?.text ?? e.key;
       const correct =
         output !== null ? expected !== '' && logged.startsWith(expected) : e.key === expected;
@@ -628,14 +646,19 @@ export function ExamRun({ config, resume }: Props) {
       ping();
       // Paper mode has no end to reach — only the clock or the user stops it.
       if (config.paper) return;
+      // How far into the passage this reaches, after alignment: a dropped
+      // letter leaves the text a character short of the end it has reached,
+      // and a doubled one would otherwise end the run a character early. The
+      // passage view renders this same evaluation, so it is computed once.
+      const reached = evaluate(passageRef.current, next).cursor;
       // Continuous mode joins the next paragraph on while the caret is still a
       // line or two short of the end, so the text is already there by the time
       // it is reached and the rhythm never breaks. Only when the library has
       // nothing left to give does the run end the ordinary way.
-      if (continuous && passageRef.current.length - next.length <= CONTINUOUS_LOOKAHEAD_CHARS) {
+      if (continuous && passageRef.current.length - reached <= CONTINUOUS_LOOKAHEAD_CHARS) {
         extend();
       }
-      if (next.length >= passageRef.current.length) {
+      if (reached >= passageRef.current.length) {
         // A continuous run must not be ended by its own supply being a moment
         // late: while the library read is still in flight there may well be
         // another paragraph coming, and the next keystroke will ask again.

@@ -72,7 +72,11 @@ export function PassageView({
 }: Props) {
   const t = useT();
   const chars = useMemo(() => passage.split(''), [passage]);
-  const states = useMemo(() => (blind ? [] : evaluate(passage, typed).states), [passage, typed, blind]);
+  const evaluation = useMemo(
+    () => (blind ? null : evaluate(passage, typed)),
+    [passage, typed, blind],
+  );
+  const states = evaluation?.states ?? [];
   // Three roles, deliberately separate: `anchorRef` is a zero-width probe
   // sitting in the text flow that reports where the cursor *is*; `barRef` is
   // the visible caret, positioned out of flow so it can be animated at all;
@@ -85,8 +89,10 @@ export function PassageView({
 
   // Blind mode reveals no progress at all, so it renders the passage as one
   // uniform tail with no cursor split.
-  const cursor = blind ? 0 : Math.min(typed.length, passage.length);
-  const spanEnd = blind ? 0 : Math.min(passage.length, typed.length + TAIL_LOOKAHEAD);
+  // The caret follows the aligned position: after a dropped letter the typing
+  // is a character short of where it has reached in the passage.
+  const cursor = evaluation ? Math.min(evaluation.cursor, passage.length) : 0;
+  const spanEnd = blind ? 0 : Math.min(passage.length, cursor + TAIL_LOOKAHEAD);
   const tail = passage.slice(spanEnd);
 
   // Follow the typing position. Without this the passage scrolls out from under

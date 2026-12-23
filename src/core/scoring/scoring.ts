@@ -101,7 +101,11 @@ export function score(input: ScoreInput): TestResult {
   const gross = grossWpm(input.charsTyped, minutes, rules.charsPerWord);
   // Flat penalty: each mistake subtracts penaltyValue WPM directly from the gross speed.
   const net = Math.max(0, gross - penalty(rules, input.errors, input.wrongWords));
-  const accuracy = input.charsTyped === 0 ? 0 : (input.correctChars / input.charsTyped) * 100;
+  // Right characters out of every character judged. A dropped letter was never
+  // typed, so dividing by what was typed alone would let it go unpunished.
+  const judged = input.correctChars + input.incorrectChars;
+  const accuracy =
+    input.charsTyped === 0 || judged === 0 ? 0 : (input.correctChars / judged) * 100;
   // A KDPH post is graded on depressions per hour, not on net speed — every
   // keystroke counts, so corrections help the count and hurt the accuracy.
   const speedMet =

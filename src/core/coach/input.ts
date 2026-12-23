@@ -11,6 +11,7 @@ const CHAR_CATEGORIES: ReadonlySet<ErrorCategory> = new Set([
   ErrorCategory.WrongChar,
   ErrorCategory.MissingChar,
   ErrorCategory.ExtraChar,
+  ErrorCategory.Transposition,
 ]);
 
 export function buildCoachInput(
