@@ -4,6 +4,7 @@ import { APP_VERSION, appConfig, type AboutLink } from '@/config/appConfig';
 import { isElectron, runtimeLine } from '@/platform/detect';
 import { useChromeStore } from '@/store/chromeStore';
 import { Modal } from '@/ui/Modal';
+import { CheckForUpdates } from '@/components/update/CheckForUpdates';
 import { useT } from '@/i18n';
 
 const TITLE_ID = 'about-panel-title';
@@ -53,18 +54,23 @@ export function AboutPanel({ onClose }: Props) {
 
       <p className="mt-5 text-sm leading-relaxed text-fg-muted">{about.summary}</p>
 
-      <button
-        type="button"
-        onClick={() => {
-          // One dialog at a time: this panel steps aside for the release notes.
-          onClose();
-          setWhatsNewOpen(true);
-        }}
-        className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-control border border-line px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-soft-fg"
-      >
-        <Sparkles size={14} className="shrink-0" />
-        {t('whatsNew.title')}
-      </button>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            // One dialog at a time: this panel steps aside for the release notes.
+            onClose();
+            setWhatsNewOpen(true);
+          }}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-control border border-line px-3 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-soft-fg"
+        >
+          <Sparkles size={14} className="shrink-0" />
+          {t('whatsNew.title')}
+        </button>
+        {/* The web build is always the latest one; only the desktop app has
+            anything to check. */}
+        {isElectron() && <CheckForUpdates />}
+      </div>
 
       <div className="mt-5 space-y-2 border-t border-line pt-5">
         <p className="text-[11px] font-semibold tracking-[0.14em] text-fg-subtle uppercase">

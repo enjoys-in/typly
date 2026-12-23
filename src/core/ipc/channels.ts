@@ -29,6 +29,14 @@ export const enum IpcChannel {
   SyncState = 'sync:state',
   /** Main → renderer: a backup arrived from the paired device. */
   SyncIncoming = 'sync:incoming',
+  /** Renderer → main: the downloaded update waiting for a restart, if any. */
+  UpdatePending = 'update:pending',
+  /** Main → renderer: an update finished downloading and can be installed. */
+  UpdateReady = 'update:ready',
+  /** Renderer → main: look for a new release now (About panel). */
+  UpdateCheck = 'update:check',
+  /** Renderer → main: quit, install the downloaded update, relaunch. */
+  UpdateInstall = 'update:install',
   AiCoach = 'ai:coach',
   AiGrammar = 'ai:grammar',
   AiOcr = 'ai:ocrVision',

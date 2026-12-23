@@ -37,6 +37,13 @@ interface Bridge {
     setProgress(fraction: number | null): void;
     ready(): void;
   };
+  /** Self-update from GitHub Releases. Desktop only. */
+  update?: {
+    pending(): Promise<unknown>;
+    check(): Promise<unknown>;
+    install(): void;
+    onReady(handler: (update: unknown) => void): () => void;
+  };
   /** Local-network device pairing. Desktop only. */
   sync?: {
     start(bundle: string, lang: string): Promise<unknown>;

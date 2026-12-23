@@ -20,6 +20,7 @@ import type { PassageRequest } from '@/core/passage/prompt';
 import type { GeneratedPassage } from '@/core/passage/types';
 import type { Lang, SourceType } from '@/core/constants';
 import type { ShellRoute, ShellStatus } from '@/core/ipc/shell';
+import type { PendingUpdate, UpdateCheck } from '@/core/ipc/update';
 import type { SyncState } from '@/core/sync/lan';
 import type { Quote } from '@/core/motivation/quotes';
 
@@ -228,6 +229,14 @@ export interface Shell {
   setProgress(fraction: number | null): void;
   /** The interface is on screen — the launch splash can be taken down. */
   ready(): void;
+  /** A downloaded update waiting for a restart, or null (always null on the web). */
+  pendingUpdate(): Promise<PendingUpdate | null>;
+  /** An update finished downloading while the app was open. Returns an unsubscribe. */
+  onUpdateReady(handler: (update: PendingUpdate) => void): () => void;
+  /** Look for a new release now. Never rejects; failures come back as 'error'. */
+  checkForUpdate(): Promise<UpdateCheck>;
+  /** Quit, install the downloaded update and relaunch. */
+  installUpdate(): void;
 }
 
 /**

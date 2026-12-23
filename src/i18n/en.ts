@@ -1903,6 +1903,25 @@ export const en = {
     'Clear a board\u2019s cut-off, or finish a run without a single mistake, and the result screen throws confetti.',
   'changelog.dictateMistakes':
     'Dictation practice: the words you miss are read aloud, one at a time, for you to spell from memory.',
+  // Desktop auto-update (GitHub Releases)
+  'update.readyTitle': 'Typly {version} is ready',
+  'update.readyBody': 'Restart to finish updating. It takes a few seconds, and your history and settings stay as they are.',
+  'update.deadline': 'You can put this off until {date}.',
+  'update.restart': 'Restart to update',
+  'update.later': 'Later',
+  'update.notes': "What's in this version",
+  'update.restarting': 'Restarting…',
+  'update.forcedTitle': 'Time to update Typly',
+  'update.forcedBody':
+    'Version {version} has been waiting for three days, so it has to be installed now. Typly will close and reopen in a few seconds, with your history and settings just as they are.',
+  'update.restartNow': 'Restart & update now',
+  'update.check': 'Check for updates',
+  'update.checking': 'Checking…',
+  'update.current': 'You have the latest version.',
+  'update.downloading': 'A new version is downloading. You will be told when it is ready.',
+  'update.readyShort': 'An update is ready. Restart to install it.',
+  'update.error': 'Could not reach the update server. Try again later.',
+  'update.unsupported': 'This copy does not update itself. Download the new version from the website.',
 } as const;
 
 export type TKey = keyof typeof en;

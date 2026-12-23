@@ -9,6 +9,7 @@ import { useShellBridge } from '@/hooks/useShellBridge';
 import { loadStoredFonts, loadDesktopFontCache } from '@/ui/fonts';
 import { OnboardingTour } from '@/components/onboarding/OnboardingTour';
 import { WhatsNew } from '@/components/whatsnew/WhatsNew';
+import { UpdateNotice } from '@/components/update/UpdateNotice';
 import { PageSkeleton } from '@/ui/Skeleton';
 import { needsTitlebarInset } from '@/platform/detect';
 import { TITLEBAR_INSET } from '@/core/ipc/shell';
@@ -83,6 +84,9 @@ export function AppShell() {
       {!bare && <OnboardingTour />}
       {/* Once per release, and reachable from About any time after that. */}
       {!bare && <WhatsNew />}
+      {/* A downloaded desktop update. Mounted always — it has its own rules for
+          keeping out of a test, including the deadline prompt. */}
+      <UpdateNotice />
     </div>
   );
 }

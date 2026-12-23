@@ -1,4 +1,5 @@
 import type { OpenedFile, Shell } from '../ports';
+import type { PendingUpdate, UpdateCheck } from '@/core/ipc/update';
 
 const noop = () => {};
 
@@ -25,4 +26,15 @@ export class BrowserShell implements Shell {
   setStatus(): void {}
   setProgress(): void {}
   ready(): void {}
+  // The web is always current: the next page load is the update.
+  pendingUpdate(): Promise<PendingUpdate | null> {
+    return Promise.resolve(null);
+  }
+  onUpdateReady(): () => void {
+    return noop;
+  }
+  checkForUpdate(): Promise<UpdateCheck> {
+    return Promise.resolve('unsupported');
+  }
+  installUpdate(): void {}
 }

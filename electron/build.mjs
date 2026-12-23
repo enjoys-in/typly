@@ -13,7 +13,11 @@ const common = {
   format: 'cjs',
   target: 'node20',
   // Native/host modules stay external and load from node_modules at runtime.
-  external: ['electron', 'better-sqlite3'],
+  // electron-updater is external too: it is a runtime dependency, so
+  // electron-builder already ships it (and its own dependencies) in the asar,
+  // and leaving it whole keeps its lazily required per-platform updaters
+  // (NSIS, AppImage, …) loading exactly as published.
+  external: ['electron', 'better-sqlite3', 'electron-updater'],
   logLevel: 'info',
 };
 

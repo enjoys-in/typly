@@ -47,6 +47,14 @@ contextBridge.exposeInMainWorld('bridge', {
     setProgress: (fraction: number | null) => ipcRenderer.send(IpcChannel.ShellProgress, fraction),
     ready: () => ipcRenderer.send(IpcChannel.AppReady),
   },
+  // Self-update from GitHub Releases. The main process downloads and keeps the
+  // three-day clock; the renderer only asks and, when the user agrees, restarts.
+  update: {
+    pending: () => ipcRenderer.invoke(IpcChannel.UpdatePending),
+    check: () => ipcRenderer.invoke(IpcChannel.UpdateCheck),
+    install: () => ipcRenderer.send(IpcChannel.UpdateInstall),
+    onReady: (handler: (update: unknown) => void) => subscribe(IpcChannel.UpdateReady, handler),
+  },
   // Direct device-to-device sync over the local network (no server involved).
   // The bundle crosses as a string: the main process serves it verbatim.
   sync: {

@@ -23,6 +23,7 @@ import { registerAppSchemePrivileges, registerAppProtocol, appUrl } from './shel
 import { devToolsPref, registerDevToolsPolicy } from './shell/devTools';
 import { applyPortablePaths, portableRoot } from './shell/portable';
 import { openQuickTest, registerQuickTest, unregisterQuickTest } from './shell/quickTest';
+import { registerUpdater } from './shell/updater';
 import { IpcChannel } from '../src/core/ipc/channels';
 import { isShellStatus, type ShellRoute } from '../src/core/ipc/shell';
 import { DEFAULT_REMINDER_TIME } from '../src/core/reminder/schedule';
@@ -317,6 +318,19 @@ function bootstrap(): void {
     resume,
     quickTest: openQuickTest,
     quit,
+  });
+
+  // New releases from GitHub, downloaded in the background and installed on
+  // restart. Inert in development and in builds that cannot replace
+  // themselves (portable, macOS dmg, non-AppImage Linux).
+  registerUpdater({
+    window: () => mainWindow,
+    show: focusMainWindow,
+    // Installing is a real quit: without this the window's close handler
+    // would hide it to the tray and the installer would never run.
+    beforeInstall: () => {
+      quitting = true;
+    },
   });
 
   // A file that started the app (Windows/Linux pass it as an argument; macOS

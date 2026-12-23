@@ -1,5 +1,6 @@
 import type { OpenedFile, Shell } from '../ports';
 import { isShellRoute, type ShellRoute, type ShellStatus } from '@/core/ipc/shell';
+import { isPendingUpdate, type PendingUpdate, type UpdateCheck } from '@/core/ipc/update';
 
 const noop = () => {};
 
@@ -51,7 +52,39 @@ export class ElectronShell implements Shell {
   ready(): void {
     window.bridge?.shell?.ready();
   }
+
+  async pendingUpdate(): Promise<PendingUpdate | null> {
+    const update = await window.bridge?.update?.pending().catch(() => null);
+    return isPendingUpdate(update) ? update : null;
+  }
+
+  onUpdateReady(handler: (update: PendingUpdate) => void): () => void {
+    const bridge = window.bridge?.update;
+    if (!bridge) return noop;
+    return bridge.onReady((update) => {
+      if (isPendingUpdate(update)) handler(update);
+    });
+  }
+
+  async checkForUpdate(): Promise<UpdateCheck> {
+    const bridge = window.bridge?.update;
+    if (!bridge) return 'unsupported';
+    const result = await bridge.check().catch(() => 'error');
+    return UPDATE_CHECKS.has(result as UpdateCheck) ? (result as UpdateCheck) : 'error';
+  }
+
+  installUpdate(): void {
+    window.bridge?.update?.install();
+  }
 }
+
+const UPDATE_CHECKS = new Set<UpdateCheck>([
+  'unsupported',
+  'current',
+  'downloading',
+  'ready',
+  'error',
+]);
 
 /** IPC hands back a structured clone, which may arrive as a plain ArrayBuffer. */
 function normalize(file: { name: string; bytes: Uint8Array | ArrayBuffer }): OpenedFile {
