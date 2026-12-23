@@ -20,6 +20,18 @@ export interface Release {
 
 export const RELEASES: readonly Release[] = [
   {
+    version: '0.10.0',
+    date: '2026-12-23',
+    items: [
+      'changelog.fairMarking',
+      'changelog.markedPassage',
+      'changelog.rhythm',
+      'changelog.autoUpdate',
+      'changelog.devanagariLessons',
+      'changelog.hindiLayoutChart',
+    ],
+  },
+  {
     version: '0.9.0',
     date: '2026-09-23',
     items: ['changelog.countIn', 'changelog.splitOptional', 'changelog.infoHints'],

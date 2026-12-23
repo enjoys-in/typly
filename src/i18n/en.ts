@@ -1883,6 +1883,18 @@ export const en = {
     'Hide the typing box altogether and type into the passage, where the caret already is.',
   'changelog.paperMistakes':
     'Misspellings from a paper run now feed the trainer, the review queue and dictation practice.',
+  'changelog.fairMarking':
+    'One slip is now one mistake. A dropped, extra or swapped letter, or a missing space, is marked where it happened — the rest of the passage no longer turns red, and accuracy shows what you actually typed.',
+  'changelog.markedPassage':
+    'The result reads your whole passage back, with the correct word beside every mistake.',
+  'changelog.rhythm':
+    'A rhythm graph on the result shows how your speed rose and fell through the test, with your peak and slowest moments marked.',
+  'changelog.autoUpdate':
+    'Typly now updates itself from new releases: it downloads quietly and asks you to restart — never in the middle of a test.',
+  'changelog.devanagariLessons':
+    'A ladder of Hindi lessons, built row by row for the keyboard layout you type on.',
+  'changelog.hindiLayoutChart':
+    'Tools shows a chart of the Hindi layout the app is actually typing with.',
   'changelog.countIn':
     'A test counts three, two, one before the clock starts, so the first seconds of a run are no longer spent finding the home row. Switch it off in Settings if you would rather begin at once.',
   'changelog.splitOptional':
